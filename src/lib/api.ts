@@ -1,3 +1,4 @@
+import { browserApi } from './browserStore';
 import type {
   AccountStatus,
   AdditionalServiceCharge,
@@ -32,8 +33,13 @@ import type {
   UserRole,
 } from '../types/agricycle';
 
+const API_BASE =
+  ((import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_API_BASE_URL || '')
+    .trim()
+    .replace(/\/+$/, '');
+
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(`${API_BASE}${url}`, {
     headers: {
       'Content-Type': 'application/json',
       ...(options?.headers ?? {}),
@@ -48,8 +54,11 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
   return data as T;
 }
 
+const useRemoteApi = Boolean(API_BASE);
+
 export const api = {
   login(payload: { email: string; password: string; expectedRole?: string }) {
+    if (!useRemoteApi) return browserApi.login(payload);
     return request<{ user: SafeUser }>('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -57,6 +66,7 @@ export const api = {
   },
 
   logout(userId: string) {
+    if (!useRemoteApi) return browserApi.logout(userId);
     return request<{ ok: boolean }>('/api/auth/logout', {
       method: 'POST',
       body: JSON.stringify({ userId }),
@@ -71,6 +81,7 @@ export const api = {
     sector?: string;
     phone?: string;
   }) {
+    if (!useRemoteApi) return browserApi.registerBuyer(payload);
     return request<{ user: SafeUser }>('/api/auth/register', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -87,6 +98,7 @@ export const api = {
       phone?: string;
     }
   ) {
+    if (!useRemoteApi) return browserApi.updateProfile(userId, payload);
     return request<{ user: SafeUser }>(`/api/profile/${encodeURIComponent(userId)}`, {
       method: 'PATCH',
       body: JSON.stringify(payload),
@@ -94,6 +106,7 @@ export const api = {
   },
 
   getSources() {
+    if (!useRemoteApi) return browserApi.getSources();
     return request<{ sources: ContributorSource[] }>('/api/sources');
   },
 
@@ -106,6 +119,7 @@ export const api = {
     contactPhone?: string;
     accessNotes?: string;
   }) {
+    if (!useRemoteApi) return browserApi.createSource(payload);
     return request<{ source: ContributorSource }>('/api/sources', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -113,10 +127,12 @@ export const api = {
   },
 
   getBiomassRecords(role: 'BUYER' | 'COORDINATOR' | 'LGU' = 'BUYER') {
+    if (!useRemoteApi) return browserApi.getBiomassRecords(role);
     return request<{ records: BiomassRecord[] }>(`/api/biomass?role=${role}`);
   },
 
   getHistoricalObservations() {
+    if (!useRemoteApi) return browserApi.getHistoricalObservations();
     return request<{ observations: HistoricalBiomassObservation[] }>('/api/historical-observations');
   },
 
@@ -142,6 +158,7 @@ export const api = {
     supplierPriceNote?: string;
     asDraft?: boolean;
   }) {
+    if (!useRemoteApi) return browserApi.createBiomassRecord(payload);
     return request<{ record: BiomassRecord }>('/api/biomass', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -158,6 +175,7 @@ export const api = {
       supplierPriceNote?: string;
     }
   ) {
+    if (!useRemoteApi) return browserApi.updateBiomassPricing(recordId, payload);
     return request<{ record: BiomassRecord }>(
       `/api/biomass/${encodeURIComponent(recordId)}/pricing`,
       {
@@ -171,6 +189,7 @@ export const api = {
     recordId: string,
     payload: { actorId: string; decision: RecordStatus; basis: string; remarks?: string }
   ) {
+    if (!useRemoteApi) return browserApi.validateBiomassRecord(recordId, payload);
     return request<{ record: BiomassRecord }>(
       `/api/biomass/${encodeURIComponent(recordId)}/validate`,
       {
@@ -188,6 +207,7 @@ export const api = {
     memberRecordIds: string[];
     coordinationNotes?: string;
   }) {
+    if (!useRemoteApi) return browserApi.createAggregationGroup(payload);
     return request<{ group: BiomassRecord }>('/api/aggregation-groups', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -195,6 +215,7 @@ export const api = {
   },
 
   getHubs() {
+    if (!useRemoteApi) return browserApi.getHubs();
     return request<{ hubs: BiomassHub[] }>('/api/hubs');
   },
 
@@ -214,6 +235,7 @@ export const api = {
     pickupInstructions?: string;
     pickupScheduleWindow?: string;
   }) {
+    if (!useRemoteApi) return browserApi.createHub(payload);
     return request<{ hub: BiomassHub }>('/api/hubs', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -239,6 +261,7 @@ export const api = {
       pickupScheduleWindow?: string;
     }
   ) {
+    if (!useRemoteApi) return browserApi.updateHub(hubId, payload);
     return request<{ hub: BiomassHub }>(`/api/hubs/${encodeURIComponent(hubId)}`, {
       method: 'PATCH',
       body: JSON.stringify(payload),
@@ -246,12 +269,14 @@ export const api = {
   },
 
   getBuyerInquiries(buyerId: string) {
+    if (!useRemoteApi) return browserApi.getBuyerInquiries(buyerId);
     return request<{ inquiries: Inquiry[] }>(
       `/api/inquiries?role=BUYER&buyerId=${encodeURIComponent(buyerId)}`
     );
   },
 
   getCoordinatorInquiries() {
+    if (!useRemoteApi) return browserApi.getCoordinatorInquiries();
     return request<{ inquiries: Inquiry[] }>('/api/inquiries?role=COORDINATOR');
   },
 
@@ -271,6 +296,7 @@ export const api = {
     requestedServices?: Inquiry['requestedServices'];
     pricingEstimate?: Inquiry['pricingEstimate'];
   }) {
+    if (!useRemoteApi) return browserApi.submitInquiry(payload);
     return request<{ inquiry: Inquiry }>('/api/inquiries', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -292,6 +318,7 @@ export const api = {
       applyReservation?: boolean;
     }
   ) {
+    if (!useRemoteApi) return browserApi.confirmInquirySources(inquiryId, payload);
     return request<{ inquiry: Inquiry; updatedRecords?: BiomassRecord[] }>(
       `/api/inquiries/${encodeURIComponent(inquiryId)}/sources`,
       {
@@ -302,6 +329,7 @@ export const api = {
   },
 
   sendMessage(inquiryId: string, senderId: string, body: string) {
+    if (!useRemoteApi) return browserApi.sendMessage(inquiryId, senderId, body);
     return request<{ inquiry: Inquiry }>(`/api/inquiries/${encodeURIComponent(inquiryId)}/messages`, {
       method: 'POST',
       body: JSON.stringify({ senderId, body }),
@@ -312,6 +340,7 @@ export const api = {
     inquiryId: string,
     payload: { actorId: string; status: InquiryStatus; note?: string }
   ) {
+    if (!useRemoteApi) return browserApi.updateInquiryStatus(inquiryId, payload);
     return request<{ inquiry: Inquiry }>(`/api/inquiries/${encodeURIComponent(inquiryId)}/status`, {
       method: 'PATCH',
       body: JSON.stringify(payload),
@@ -319,6 +348,7 @@ export const api = {
   },
 
   withdrawInquiry(inquiryId: string, buyerId: string, reason?: string) {
+    if (!useRemoteApi) return browserApi.withdrawInquiry(inquiryId, buyerId, reason);
     return request<{ inquiry: Inquiry }>(`/api/inquiries/${encodeURIComponent(inquiryId)}/withdraw`, {
       method: 'POST',
       body: JSON.stringify({ buyerId, reason }),
@@ -326,12 +356,14 @@ export const api = {
   },
 
   getBuyerQuotations(buyerId: string) {
+    if (!useRemoteApi) return browserApi.getBuyerQuotations(buyerId);
     return request<{ quotations: ServiceQuotation[] }>(
       `/api/quotations?role=BUYER&buyerId=${encodeURIComponent(buyerId)}`
     );
   },
 
   getCoordinatorQuotations(actorId: string) {
+    if (!useRemoteApi) return browserApi.getCoordinatorQuotations(actorId);
     return request<{ quotations: ServiceQuotation[] }>(
       `/api/quotations?role=COORDINATOR&actorId=${encodeURIComponent(actorId)}`
     );
@@ -378,6 +410,7 @@ export const api = {
     serviceSchedule?: string;
     termsAndNotes?: string;
   }) {
+    if (!useRemoteApi) return browserApi.createServiceQuotation(payload);
     return request<{ quotation: ServiceQuotation; inquiry: Inquiry }>('/api/quotations', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -426,6 +459,7 @@ export const api = {
       termsAndNotes?: string;
     }
   ) {
+    if (!useRemoteApi) return browserApi.updateServiceQuotation(quotationId, payload);
     return request<{ quotation: ServiceQuotation; inquiry?: Inquiry }>(
       `/api/quotations/${encodeURIComponent(quotationId)}`,
       {
@@ -443,6 +477,7 @@ export const api = {
       note?: string;
     }
   ) {
+    if (!useRemoteApi) return browserApi.respondToQuotation(quotationId, payload);
     return request<{ quotation: ServiceQuotation; inquiry?: Inquiry }>(
       `/api/quotations/${encodeURIComponent(quotationId)}/respond`,
       {
@@ -453,12 +488,14 @@ export const api = {
   },
 
   getBuyerServices(buyerId: string) {
+    if (!useRemoteApi) return browserApi.getBuyerServices(buyerId);
     return request<{ services: ServiceCoordinationRecord[] }>(
       `/api/services?role=BUYER&buyerId=${encodeURIComponent(buyerId)}`
     );
   },
 
   getCoordinatorServices(actorId: string) {
+    if (!useRemoteApi) return browserApi.getCoordinatorServices(actorId);
     return request<{ services: ServiceCoordinationRecord[] }>(
       `/api/services?role=COORDINATOR&actorId=${encodeURIComponent(actorId)}`
     );
@@ -472,6 +509,7 @@ export const api = {
       note?: string;
     }
   ) {
+    if (!useRemoteApi) return browserApi.respondToServiceOrder(serviceId, payload);
     return request<{ service: ServiceCoordinationRecord }>(
       `/api/services/${encodeURIComponent(serviceId)}/respond`,
       {
@@ -534,13 +572,15 @@ export const api = {
     aggregationHandlingFee?: number;
     storageServiceFee?: number;
     transportationQuotation?: number;
-    additionalServices?: Array<Partial<AdditionalServiceCharge> & {
-      serviceName: string;
-      justification: string;
-      quantity: number;
-      calculationBasis: string;
-      unitPrice: number;
-    }>;
+    additionalServices?: Array<
+      Partial<AdditionalServiceCharge> & {
+        serviceName: string;
+        justification: string;
+        quantity: number;
+        calculationBasis: string;
+        unitPrice: number;
+      }
+    >;
     warehouseRentalExpense: number;
     storageCoordinationExpense?: number;
     equipmentRentalExpense: number;
@@ -550,6 +590,7 @@ export const api = {
     paymentArrangementNote?: string;
     status?: ServiceCoordinationStatus;
   }) {
+    if (!useRemoteApi) return browserApi.createServiceRecord(payload);
     return request<{ service: ServiceCoordinationRecord }>('/api/services', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -602,13 +643,15 @@ export const api = {
       aggregationHandlingFee?: number;
       storageServiceFee?: number;
       transportationQuotation?: number;
-      additionalServices?: Array<Partial<AdditionalServiceCharge> & {
-        serviceName: string;
-        justification: string;
-        quantity: number;
-        calculationBasis: string;
-        unitPrice: number;
-      }>;
+      additionalServices?: Array<
+        Partial<AdditionalServiceCharge> & {
+          serviceName: string;
+          justification: string;
+          quantity: number;
+          calculationBasis: string;
+          unitPrice: number;
+        }
+      >;
       warehouseRentalExpense?: number;
       storageCoordinationExpense?: number;
       equipmentRentalExpense?: number;
@@ -618,6 +661,7 @@ export const api = {
       paymentArrangementNote?: string;
     }
   ) {
+    if (!useRemoteApi) return browserApi.updateServiceRecord(serviceId, payload);
     return request<{ service: ServiceCoordinationRecord }>(
       `/api/services/${encodeURIComponent(serviceId)}`,
       {
@@ -637,6 +681,7 @@ export const api = {
       officialReceiptAuthorized?: boolean;
     }
   ) {
+    if (!useRemoteApi) return browserApi.recordServicePayment(serviceId, payload);
     return request<{ service: ServiceCoordinationRecord }>(
       `/api/services/${encodeURIComponent(serviceId)}/payment`,
       {
@@ -647,18 +692,21 @@ export const api = {
   },
 
   getBuyerReports(buyerId: string) {
+    if (!useRemoteApi) return browserApi.getReports('BUYER', buyerId);
     return request<{ reports: ReportRequest[] }>(
       `/api/reports?role=BUYER&buyerId=${encodeURIComponent(buyerId)}`
     );
   },
 
   getLguReports(lguUserId: string) {
+    if (!useRemoteApi) return browserApi.getReports('LGU', lguUserId);
     return request<{ reports: ReportRequest[] }>(
       `/api/reports?role=LGU&buyerId=${encodeURIComponent(lguUserId)}`
     );
   },
 
   getCoordinatorReports() {
+    if (!useRemoteApi) return browserApi.getReports('COORDINATOR');
     return request<{ reports: ReportRequest[] }>('/api/reports?role=COORDINATOR');
   },
 
@@ -680,6 +728,7 @@ export const api = {
     packageBasePrice?: number;
     hasOutOfScopeRequest?: boolean;
   }) {
+    if (!useRemoteApi) return browserApi.submitReportRequest(payload);
     return request<{ report: ReportRequest }>('/api/reports', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -700,6 +749,7 @@ export const api = {
       preparedReport?: PreparedReportData;
     }
   ) {
+    if (!useRemoteApi) return browserApi.updateReportRequest(reportId, payload);
     return request<{ report: ReportRequest }>(`/api/reports/${encodeURIComponent(reportId)}`, {
       method: 'PATCH',
       body: JSON.stringify(payload),
@@ -714,6 +764,7 @@ export const api = {
       note?: string;
     }
   ) {
+    if (!useRemoteApi) return browserApi.respondToReportQuote(reportId, payload);
     return request<{ report: ReportRequest }>(`/api/reports/${encodeURIComponent(reportId)}/respond`, {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -727,6 +778,7 @@ export const api = {
       note: string;
     }
   ) {
+    if (!useRemoteApi) return browserApi.sendReportMessage(reportId, payload);
     return request<{ report: ReportRequest }>(
       `/api/reports/${encodeURIComponent(reportId)}/messages`,
       {
@@ -737,6 +789,7 @@ export const api = {
   },
 
   getFeedbacks(actorId: string) {
+    if (!useRemoteApi) return browserApi.getFeedbacks(actorId);
     return request<{ feedbacks: InstitutionalFeedback[] }>(
       `/api/feedback?actorId=${encodeURIComponent(actorId)}`
     );
@@ -749,6 +802,7 @@ export const api = {
     subject: string;
     observation: string;
   }) {
+    if (!useRemoteApi) return browserApi.submitFeedback(payload);
     return request<{ feedback: InstitutionalFeedback }>('/api/feedback', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -759,6 +813,7 @@ export const api = {
     feedbackId: string,
     payload: { actorId: string; status?: FeedbackStatus; responseText?: string }
   ) {
+    if (!useRemoteApi) return browserApi.updateFeedbackStatus(feedbackId, payload);
     return request<{ feedback: InstitutionalFeedback }>(
       `/api/feedback/${encodeURIComponent(feedbackId)}`,
       {
@@ -769,6 +824,7 @@ export const api = {
   },
 
   sendFeedbackMessage(feedbackId: string, senderId: string, body: string) {
+    if (!useRemoteApi) return browserApi.sendFeedbackMessage(feedbackId, senderId, body);
     return request<{ feedback: InstitutionalFeedback }>(
       `/api/feedback/${encodeURIComponent(feedbackId)}/messages`,
       {
@@ -779,6 +835,7 @@ export const api = {
   },
 
   getReferenceData(includeInactive = false) {
+    if (!useRemoteApi) return browserApi.getReferenceData(includeInactive);
     return request<{ items: ReferenceDataItem[] }>(
       `/api/reference-data${includeInactive ? '?includeInactive=true' : ''}`
     );
@@ -790,6 +847,7 @@ export const api = {
     label: string;
     description?: string;
   }) {
+    if (!useRemoteApi) return browserApi.createReferenceData(payload);
     return request<{ item: ReferenceDataItem }>('/api/reference-data', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -800,6 +858,7 @@ export const api = {
     id: string,
     payload: { actorId: string; label?: string; description?: string; isActive?: boolean }
   ) {
+    if (!useRemoteApi) return browserApi.updateReferenceData(id, payload);
     return request<{ item: ReferenceDataItem }>(
       `/api/reference-data/${encodeURIComponent(id)}`,
       {
@@ -810,12 +869,14 @@ export const api = {
   },
 
   getAdminOverview(actorId: string) {
+    if (!useRemoteApi) return browserApi.getAdminOverview(actorId);
     return request<{ overview: AdminOverviewData }>(
       `/api/admin/overview?actorId=${encodeURIComponent(actorId)}`
     );
   },
 
   getAdminUsers(actorId: string) {
+    if (!useRemoteApi) return browserApi.getAdminUsers(actorId);
     return request<{ users: SafeUser[] }>(
       `/api/admin/users?actorId=${encodeURIComponent(actorId)}`
     );
@@ -832,6 +893,7 @@ export const api = {
     role: UserRole;
     status?: AccountStatus;
   }) {
+    if (!useRemoteApi) return browserApi.createAdminUser(payload);
     return request<{ user: SafeUser }>('/api/admin/users', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -849,6 +911,7 @@ export const api = {
       role?: UserRole;
     }
   ) {
+    if (!useRemoteApi) return browserApi.updateAdminUser(userId, payload);
     return request<{ user: SafeUser }>(`/api/admin/users/${encodeURIComponent(userId)}`, {
       method: 'PATCH',
       body: JSON.stringify(payload),
@@ -859,6 +922,7 @@ export const api = {
     userId: string,
     payload: { actorId: string; status: AccountStatus; reason?: string }
   ) {
+    if (!useRemoteApi) return browserApi.updateAdminUserStatus(userId, payload);
     return request<{ user: SafeUser }>(
       `/api/admin/users/${encodeURIComponent(userId)}/status`,
       {
@@ -869,18 +933,21 @@ export const api = {
   },
 
   getAuditLogs(actorId: string) {
+    if (!useRemoteApi) return browserApi.getAuditLogs(actorId);
     return request<{ logs: AuditLogEntry[] }>(
       `/api/admin/audit-logs?actorId=${encodeURIComponent(actorId)}`
     );
   },
 
   getAdminNotifications(actorId: string) {
+    if (!useRemoteApi) return browserApi.getAdminNotifications(actorId);
     return request<{ notifications: AdminNotification[] }>(
       `/api/admin/notifications?actorId=${encodeURIComponent(actorId)}`
     );
   },
 
   markAdminNotificationRead(notificationId: string, actorId: string) {
+    if (!useRemoteApi) return browserApi.markAdminNotificationRead(notificationId, actorId);
     return request<{ notification?: AdminNotification; notifications?: AdminNotification[] }>(
       `/api/admin/notifications/${encodeURIComponent(notificationId)}/read`,
       {
@@ -891,6 +958,7 @@ export const api = {
   },
 
   resetDemoData() {
+    if (!useRemoteApi) return browserApi.resetDemoData();
     return request<{ ok: boolean }>('/api/demo/reset', { method: 'POST' });
   },
 };
