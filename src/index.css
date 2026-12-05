@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    /* Master Design System Tokens (AgriCycle Pitch Edition) */
+    --agri-deep-green: #203B34;
+    --agri-leaf-green: #3F805B;
+    --agri-leaf-hover: #33694A;
+    --agri-coral: #F36B3F;
+    --agri-coral-hover: #DF5A2F;
+    --agri-cream: #F7F5EF;
+    --agri-white: #FFFFFF;
+    --agri-soft-green: #EAF2EC;
+    --agri-text-primary: #26352F;
+    --agri-text-secondary: #69756F;
+    --agri-text-muted: #87918B;
+    --agri-border: #E8E4DC;
+    --agri-wheat: #E59A00;
+
+    /* Legacy token aliases mapped cleanly */
+    --agri-forest: #3F805B;
+    --agri-forest-hover: #33694A;
+    --agri-leaf: #66B585;
+    --agri-light-green: #EAF2EC;
+    --agri-warm-bg: #F7F5EF;
+    --agri-text: #26352F;
+  }
+
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background-color: var(--agri-cream);
+    color: var(--agri-text-primary);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Soft elevation shadow aligned with the warm cream / white card system */
+.agri-card-shadow {
+  box-shadow: 0 4px 20px -4px rgba(32, 59, 52, 0.06), 0 1px 3px 0 rgba(32, 59, 52, 0.04);
+}
+
+/* Custom Leaflet container fixes inside flex/grid layouts */
+.leaflet-container {
+  font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  z-index: 1;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

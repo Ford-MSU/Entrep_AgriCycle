@@ -1,0 +1,8 @@
+{
+  "name": "ENT AgriCycle 2",
+  "description": "Community-based agricultural biomass information management and market linkage platform for institutional buyers and cooperatives.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

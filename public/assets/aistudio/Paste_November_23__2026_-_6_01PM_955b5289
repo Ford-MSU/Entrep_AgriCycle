@@ -1,0 +1,976 @@
+# AGRICYCLE UI/UX IMPROVEMENT – PART 2: COOPERATIVE / BIOMASS HUB COORDINATOR MODULE
+
+We are continuing the improvement of the existing AgriCycle web-based system.
+
+The Buyer / Institutional Inquirer module is being improved in Part 1. For this task, focus ONLY on the **Cooperative / Biomass Hub Coordinator module**.
+
+I am providing the existing AgriCycle System Functions PDF as a visual reference. Inspect the existing source code and actual implementation before making changes.
+
+IMPORTANT:
+- This is the ENTREPRENEURSHIP VERSION of AgriCycle.
+- The goal is to present a polished business prototype for a classroom pitch.
+- Improve the existing system instead of rebuilding it.
+- Work only on the Cooperative module.
+- Do not redesign the Buyer, LGU, or Administrator modules in this phase.
+- Keep all existing working functions unless there is a clear reason to simplify or improve them.
+
+---
+
+# 1. UNDERSTAND THE BUSINESS MODEL
+
+AgriCycle is a community-based biomass information management and market linkage business.
+
+The Cooperative / Biomass Hub is the MAIN BUSINESS OPERATOR.
+
+Its responsibilities include:
+
+- Collecting, recording, and validating biomass information.
+- Managing and updating biomass records.
+- Monitoring available, reserved, and remaining quantities.
+- Combining information from different biomass contributors.
+- Viewing biomass sources through GIS mapping.
+- Responding to buyer inquiries.
+- Coordinating buyer requirements with potential biomass contributors.
+- Providing physical biomass aggregation, handling, transportation, and storage services when requested.
+- Preparing customized Biomass Availability and Supply Assessment Reports.
+
+The LGU provides institutional and technical support.
+
+Farmers, rice mills, and biomass processors provide biomass supply information.
+
+Buyers are customers who use AgriCycle to find potential biomass sources and send inquiries.
+
+Warehouse providers and equipment suppliers or rental providers are proposed business partners. Do not assume that existing partnerships have already been established.
+
+## Business revenue streams
+
+AgriCycle has TWO proposed revenue streams:
+
+1. Biomass aggregation, handling, and storage service fees.
+2. Customized Biomass Availability and Supply Assessment Reports.
+
+The cooperative is responsible for providing these services and receiving the agreed service fees.
+
+The cooperative may pay warehouse providers, equipment rental providers, personnel, and other service-related expenses.
+
+Do not add unrelated revenue streams.
+
+---
+
+# 2. FIRST: AUDIT THE EXISTING COOPERATIVE MODULE
+
+Inspect the current implementation and compare it with the provided PDF.
+
+The existing Cooperative module includes:
+
+- Login
+- Dashboard
+- Sources & Records
+- Add New Biomass Record
+- Register New Source
+- Biomass Record Details
+- Validation Information
+- Aggregation Hubs
+- Create Aggregation Group
+- GIS / Biomass Map
+- Manage Inquiries
+- Buyer Inquiry Conversation
+- Reports & Monitoring
+
+Prepare a short audit before implementation.
+
+Categorize the current features into:
+
+### RETAIN
+Keep existing functions that directly support the business model.
+
+### IMPROVE
+Improve confusing workflows, visual design, forms, tables, dashboards, and status displays.
+
+### SIMPLIFY OR REMOVE
+Remove redundant information, unnecessary visual elements, confusing labels, and functions that do not support the Entrepreneurship business model.
+
+### ADD
+Add only the missing functions needed to represent the actual business operations and revenue streams.
+
+Do not delete important data fields or business rules simply to shorten the interface.
+
+After auditing, implement the improvements in this module only.
+
+---
+
+# 3. DESIGN SYSTEM AND VISUAL IMPROVEMENTS
+
+Use the same AgriCycle design system established during the Buyer module improvement.
+
+## Color palette
+
+Use:
+
+- Primary Forest Green: #245D43
+- Secondary Leaf Green: #79A982
+- Light Green: #EFF5EF
+- Warm Background: #F7F8F5
+- White: #FFFFFF
+- Main Text: #202B25
+- Secondary Text: #647067
+- Borders: #E1E8E2
+
+Use green for primary buttons and important actions.
+
+Use neutral backgrounds for cards, forms, and tables.
+
+Use meaningful status colors:
+
+- Green: Verified, Accepted, Completed, Available
+- Blue: Submitted, Informational
+- Amber: Pending, Requires Update, Needs Attention
+- Red: Rejected, Declined, Cancelled
+- Gray: Inactive, Closed
+
+Do not use excessive bright colors.
+
+## Typography
+
+Use Inter or another clean, readable sans-serif font.
+
+Recommended sizes:
+
+- Page titles: 24–28px
+- Section headings: 17–20px
+- Body text: 14–16px
+- Supporting information: 12–13px
+
+Avoid very small text.
+
+## Spacing and layout
+
+- Main content padding: 24px.
+- Card padding: 20–24px.
+- Section spacing: 20–24px.
+- Form field height: 44–48px.
+- Consistent card corners: 12–14px.
+- Clear spacing between page sections.
+
+Improve the sidebar, header, tables, forms, charts, buttons, dialogs, and page layouts.
+
+The cooperative interface should look professional, organized, and easy for non-technical personnel to use.
+
+Do not add excessive animations, decorative illustrations, or unnecessary gradients.
+
+---
+
+# 4. IMPROVE THE COOPERATIVE DASHBOARD
+
+RETAIN the existing dashboard and its useful information.
+
+The current dashboard includes biomass availability, total recorded volume, buyer inquiries, biomass utilization information, barangay production ranking, top producing sources, recent records, and recent activities.
+
+IMPROVE the layout and information hierarchy.
+
+## Recommended dashboard summary cards
+
+1. Verified Available Biomass
+2. Total Reported Biomass Volume
+3. New / Pending Buyer Inquiries
+4. Pending Biomass Validation
+5. Customized Report Requests
+
+Use these only when supported by actual database records.
+
+Make the definitions clear:
+
+- Total Reported Volume = Total quantity reported by contributors.
+- Verified Available Biomass = Available quantity from verified records.
+- Reserved / Committed Quantity = Quantity already committed or reserved.
+- Remaining Quantity = Quantity still available after applicable reservations.
+
+Do not combine these values or present them as the same thing.
+
+## Recommended dashboard sections
+
+### Biomass Availability Summary
+Display how biomass is distributed across available, reserved, and internally used quantities, based on the existing data model.
+
+### Top Biomass Sources
+Show contributors or locations with the highest recorded biomass quantities.
+
+### Recent Biomass Records
+Show recently added or updated records and their validation status.
+
+### Recent Buyer Inquiries
+Display the newest inquiries that require the cooperative's attention.
+
+### Pending Actions
+Show:
+- Records requiring verification.
+- Records requiring updates.
+- New buyer inquiries.
+- Customized report requests requiring review.
+- Service requests requiring coordination.
+
+Make the dashboard useful for daily operations.
+
+Avoid duplicate charts, repeated KPI cards, and excessive information.
+
+Prioritize the actions that the cooperative needs to complete.
+
+---
+
+# 5. IMPROVE SOURCES & RECORDS
+
+RETAIN the existing Sources & Records module.
+
+The cooperative needs to manage information from farmers, rice mills, biomass processors, and other contributors.
+
+Improve the record list so users can easily search, filter, and view information.
+
+Recommended columns:
+
+- Biomass Type
+- Source / Contributor
+- Location
+- Reported Quantity
+- Available Quantity
+- Availability Period
+- Validation Status
+- Last Updated
+- Action
+
+Allow filtering by:
+- Biomass type
+- Contributor type
+- Location
+- Availability classification
+- Validation status
+- Last updated date
+
+Improve the record detail page.
+
+Group information into these sections:
+
+1. Source Information
+2. Biomass Information
+3. Quantity and Availability
+4. Condition and Storage Information
+5. Present Use and Utilization
+6. Validation History
+7. Record Update History
+
+Make the most important quantities easy to identify.
+
+Clearly show the difference between reported, used, reserved, available, and remaining quantities according to the existing database calculations.
+
+Do not expose unnecessary technical information.
+
+---
+
+# 6. IMPROVE THE ADD NEW BIOMASS RECORD FORM
+
+The current Add New Biomass Record form contains several sections and fields. Keep the necessary information but make the experience easier.
+
+Do not display the entire long form as one overwhelming page.
+
+Use a guided multi-step form or clearly separated collapsible sections.
+
+Recommended structure:
+
+## Step 1 – Source Information
+
+- Select an existing source.
+- Register a new source when needed.
+- Source name.
+- Contributor type.
+- Location.
+- Contact information, when available.
+- Access and location notes.
+
+## Step 2 – Biomass Information
+
+- Biomass type.
+- Total reported quantity.
+- Unit of measurement.
+- Biomass condition.
+- Condition notes.
+- Storage setup.
+
+## Step 3 – Utilization and Availability
+
+- Quantity currently used for internal use.
+- Current internal use description.
+- Quantity reserved or committed.
+- External availability.
+- Availability start date.
+- Availability end date.
+- Remaining available quantity.
+
+Preserve the existing calculations and data rules.
+
+Do not create a second quantity calculation that conflicts with the existing one.
+
+## Step 4 – Review and Submit
+
+Show a clear summary of the information entered.
+
+Allow the cooperative to review the data before submission.
+
+Show required and optional fields clearly.
+
+Provide validation messages beside the relevant inputs.
+
+Use buttons such as:
+- Back
+- Save as Draft, if supported
+- Submit Biomass Record
+
+After submission, show a success message and the record reference number.
+
+Do not automatically mark new records as verified.
+
+---
+
+# 7. IMPROVE BIOMASS VALIDATION
+
+RETAIN the existing validation workflow.
+
+The cooperative must be able to review biomass information and identify records that need checking or correction.
+
+Make the validation process clear.
+
+Show:
+
+- Record details.
+- Contributor information.
+- Reported quantities.
+- Availability information.
+- Validation status.
+- Previous validation history.
+- Date last updated.
+
+Provide appropriate actions based on the existing workflow:
+
+- Mark as Verified.
+- Return for Correction.
+- Reject Record, when justified.
+- Add validation remarks.
+
+Make the consequences of each action clear.
+
+Do not automatically validate records.
+
+Do not remove the validation history.
+
+Use clear and consistent status labels.
+
+---
+
+# 8. IMPROVE AGGREGATION HUBS
+
+RETAIN the existing Aggregation Hubs feature.
+
+The current feature groups eligible biomass records from different contributors by selected biomass type and hub or cooperative.
+
+Improve the layout of:
+
+- Aggregation Hub List.
+- Aggregation Hub Details.
+- Create Aggregation Group form.
+- Grouped member records.
+
+Display:
+
+- Hub or group name.
+- Biomass type.
+- Number of member sources.
+- Total grouped reported quantity.
+- Available quantity represented by the eligible records.
+- Member record validation status.
+- Last updated date.
+- Group location, when available.
+
+Improve the group creation process.
+
+Allow the cooperative to:
+- Enter a group name.
+- Select an existing hub or cooperative.
+- Select a biomass type.
+- Select eligible verified and ungrouped records.
+- Review the selected records.
+- View the calculated information total.
+- Create the group.
+
+Prevent the same record from being accidentally counted twice in the same aggregation group.
+
+IMPORTANT BUSINESS DISTINCTION:
+
+This feature represents DIGITAL / INFORMATION-LEVEL AGGREGATION.
+
+It combines biomass records from different contributors into one information group.
+
+It does NOT mean that the actual biomass has already been physically collected, transported, or stored at the hub.
+
+Keep a clear but compact information notice explaining this distinction.
+
+Do not convert this feature into a full warehouse inventory system.
+
+Physical biomass aggregation and handling must be documented separately in the Service Coordination feature requested later in this prompt.
+
+---
+
+# 9. IMPROVE GIS / BIOMASS MAP
+
+RETAIN the existing GIS map.
+
+Improve:
+- Map size and layout.
+- Marker visibility.
+- Biomass source information cards.
+- Filter positioning.
+- Map legends.
+- Selected marker details.
+
+Support appropriate filters:
+- Biomass type.
+- Availability classification.
+- Validation status.
+- Location, when supported.
+
+When selecting a marker, show:
+- Biomass type.
+- Source name or source category.
+- General location.
+- Reported quantity.
+- Available quantity.
+- Availability period.
+- Validation status.
+
+Use actual coordinates or verified addresses from the database.
+
+Do not invent or randomly place biomass locations.
+
+Do not add GPS tracking, automated route optimization, or delivery tracking.
+
+The map is for biomass source visualization and information management.
+
+---
+
+# 10. IMPROVE MANAGE INQUIRIES
+
+This is one of the most important Cooperative functions because buyer inquiry is the main way customers connect with the business.
+
+RETAIN:
+- Inquiry list.
+- Buyer information.
+- Requested biomass details.
+- Inquiry status.
+- Conversation interface.
+- Accept / Decline actions, if supported by the current business rules.
+
+IMPROVE the layout and workflow.
+
+Display inquiries in a clear list with:
+
+- Inquiry Reference Number
+- Buyer / Organization
+- Requested Biomass Type
+- Requested Quantity
+- Submission Date
+- Inquiry Status
+- Last Message
+- Action
+
+When an inquiry is selected, show its details and conversation in a readable panel.
+
+The cooperative should be able to:
+
+1. Review the buyer's request.
+2. Check relevant biomass records.
+3. Check current availability.
+4. Identify possible contributors.
+5. Respond through the messaging feature.
+6. Discuss quantity, condition, location, availability, price, and requested services.
+7. Update the inquiry according to the existing workflow.
+
+Show clear status information.
+
+Keep the existing database statuses and rules unless the actual implementation requires an approved correction.
+
+IMPORTANT:
+
+Accepting an inquiry means accepting it for further discussion or coordination. It does not automatically mean that a purchase, service contract, payment, or delivery has been finalized.
+
+The system must remain connected to the Buyer module.
+
+Buyer messages and cooperative replies must appear in the same conversation history.
+
+Do not create a separate disconnected messaging function.
+
+---
+
+# 11. ADD: PHYSICAL SERVICE COORDINATION
+
+Our Business Model Canvas includes the following cooperative activities:
+
+- Physical biomass aggregation.
+- Biomass handling.
+- Transportation coordination.
+- Storage coordination.
+
+These services are also related to our first revenue stream:
+
+**Biomass Aggregation, Handling, and Storage Service Fees.**
+
+Add a simple module called:
+
+**Service Coordination**
+
+Its purpose is to document the physical services requested by buyers and coordinated by the cooperative.
+
+Do not turn it into a complicated logistics or warehouse management system.
+
+## A. Create a Service Request
+
+Allow the cooperative to create a service record linked to an existing buyer inquiry when applicable.
+
+Fields may include:
+
+- Service Reference Number.
+- Buyer / Requesting Organization.
+- Related Inquiry Number.
+- Biomass Type.
+- Biomass Source or Sources.
+- Quantity.
+- Requested Service Type.
+- Preferred Service Date.
+- Service Location.
+- Additional Requirements.
+
+Service types:
+
+- Physical Biomass Aggregation.
+- Biomass Handling.
+- Transportation Coordination.
+- Temporary Biomass Storage.
+
+## B. Resource and Partner Coordination
+
+Allow the cooperative to record:
+
+- Existing Biomass Hub used.
+- Warehouse or storage provider, when applicable.
+- Rented storage space, when applicable.
+- Equipment provider or rental provider, when applicable.
+- Equipment required.
+- Personnel assigned.
+- Coordination notes.
+
+The cooperative may use available biomass hub facilities or rent additional storage space.
+
+Handling equipment may be rented or purchased by the cooperative depending on actual needs.
+
+Do not assume that proposed partners already have formal agreements.
+
+## C. Service Fee and Expense Recording
+
+Since the cooperative receives service fees and also pays operational expenses, provide a simple internal record of:
+
+- Agreed service fee charged to the buyer.
+- Warehouse rental expense, when applicable.
+- Equipment rental expense, when applicable.
+- Transportation expense.
+- Labor or handling expense.
+- Other related expenses.
+- Estimated service margin, if enough cost information is recorded.
+
+Keep these values for internal cooperative use.
+
+Do not display confidential cooperative expenses to buyers.
+
+Do not automatically generate an online payment or payment transaction.
+
+Actual payment arrangements can remain offline or be documented manually.
+
+## D. Service Status
+
+Use simple status labels such as:
+
+- For Coordination
+- Scheduled
+- In Progress
+- Completed
+- Cancelled
+
+Make it easy for the cooperative to see what services still need attention.
+
+IMPORTANT:
+
+Do not create GPS tracking, driver accounts, route optimization, automatic delivery confirmation, warehouse automation, or a full procurement system.
+
+This is only for business service coordination and documentation.
+
+---
+
+# 12. ADD: CUSTOMIZED BIOMASS REPORT MANAGEMENT
+
+Our second revenue stream is:
+
+**Customized Biomass Availability and Supply Assessment Reports.**
+
+The target customers include:
+
+- Prospective biomass project developers.
+- Renewable energy project developers.
+- Biomass processing companies.
+- Investors.
+- Feasibility study consultants.
+- Organizations requiring detailed biomass supply information.
+
+The cooperative prepares customized reports for customers who need detailed information beyond the basic information displayed in AgriCycle.
+
+Create a module called:
+
+**Custom Report Requests**
+
+## A. Report Request List
+
+Display report requests received from buyers or authorized institutions.
+
+Show:
+
+- Request Reference Number.
+- Requesting Organization.
+- Contact Person.
+- Report Purpose.
+- Requested Biomass Type.
+- Preferred Location.
+- Reporting Period.
+- Request Date.
+- Request Status.
+
+Use clear filters and search.
+
+## B. Report Request Details
+
+Allow the cooperative to review:
+
+- Requested location or area.
+- Biomass types of interest.
+- Required information.
+- Reporting period.
+- Intended use.
+- Additional instructions.
+
+The cooperative should determine whether the requested information is available.
+
+## C. Premium Report Preparation
+
+Provide a simple report preparation interface.
+
+Allow the cooperative to select appropriate information from the existing database.
+
+Possible report contents:
+
+1. Biomass types and reported quantities.
+2. Biomass sources and geographic distribution.
+3. Available, reserved, and remaining quantities.
+4. Seasonal availability patterns, if sufficient records exist.
+5. Historical biomass supply trends, if enough reliable historical records exist.
+6. GIS maps.
+7. Validation and data update information.
+8. Data sources, limitations, and assessment notes.
+
+Allow charts, summary tables, and maps where appropriate.
+
+The cooperative should be able to preview the report before releasing it.
+
+Allow PDF export.
+
+## D. Report Status
+
+Use a clear workflow:
+
+- Submitted
+- Under Review
+- Needs Clarification
+- In Preparation
+- Ready for Release
+- Released
+- Closed
+
+Use the statuses supported by the existing implementation where applicable.
+
+Allow the cooperative to send updates to the requesting customer.
+
+## E. Service Fee Documentation
+
+Provide an optional internal field for the proposed or agreed report fee.
+
+Do not implement online payments.
+
+The cooperative communicates the service fee and arrangements with the customer before preparing the customized report, based on the agreed business process.
+
+IMPORTANT:
+
+Do not invent seasonal patterns, historical trends, biomass quantities, or production estimates.
+
+Use only records available in the database.
+
+Clearly distinguish reported availability, actual measured production, and calculated summaries.
+
+A customized report supports preliminary planning and assessment; it is not a complete technical or financial feasibility study.
+
+---
+
+# 13. IMPROVE REPORTS & MONITORING
+
+RETAIN the existing Reports & Monitoring dashboard.
+
+It currently contains information such as:
+
+- Validated available volume.
+- Total recorded volume.
+- Committed or internally used quantities.
+- Records pending review or marked stale.
+- Biomass volume by category.
+- Record status distribution.
+- Inquiry status distribution.
+- Barangay concentration.
+- Data freshness and validation queue.
+
+Improve the layout so the cooperative can understand its operational performance more easily.
+
+Separate the information into clear sections:
+
+### Biomass Overview
+- Total reported quantity.
+- Verified available quantity.
+- Reserved quantity.
+- Internally used quantity.
+- Remaining available quantity.
+
+### Record Monitoring
+- Verified records.
+- Pending validation.
+- Returned records.
+- Rejected records.
+- Stale records requiring updates.
+
+### Buyer Inquiry Monitoring
+- New inquiries.
+- Under discussion.
+- Accepted or responded inquiries, according to the actual status model.
+- Closed inquiries.
+- Withdrawn inquiries.
+
+### Geographic Distribution
+- Biomass quantity by barangay or location.
+- Leading biomass sources.
+- Biomass type distribution.
+
+### Business Service Monitoring
+- Aggregation service requests.
+- Handling service requests.
+- Storage service requests.
+- Completed services.
+- Recorded service fees and expenses, if available.
+
+### Premium Report Monitoring
+- New report requests.
+- Reports under preparation.
+- Reports ready for release.
+- Reports released.
+
+Do not display all information in one overcrowded page.
+
+Use charts only when they help users understand the data.
+
+Avoid duplicate charts and excessive KPI cards.
+
+All figures must come from actual records.
+
+---
+
+# 14. COOPERATIVE NAVIGATION
+
+Organize the sidebar into a clear structure:
+
+- Dashboard
+- Sources & Records
+- Aggregation Hubs
+- Biomass Map
+- Manage Inquiries
+- Service Coordination
+- Custom Report Requests
+- Reports & Monitoring
+- Profile
+- Sign Out
+
+Use simple and consistent icons.
+
+Group related sections where appropriate.
+
+Make the current active page easy to identify.
+
+Do not overcrowd the sidebar.
+
+---
+
+# 15. CUSTOMER JOURNEY AND BUSINESS WORKFLOW
+
+The improved Cooperative module must support this complete business scenario:
+
+### Stage 1 – Biomass Information Collection
+
+The cooperative collects information from different contributors.
+
+For example:
+
+- Rice Mill A reports 5 MT.
+- Rice Mill B reports 8 MT.
+- Rice Mill C reports 7 MT.
+
+These are demonstration figures only.
+
+### Stage 2 – Record Validation
+
+The cooperative checks the information and marks eligible records as verified.
+
+Records requiring correction remain clearly identified.
+
+### Stage 3 – Digital Information Aggregation
+
+The cooperative groups the verified biomass records to provide a consolidated information view.
+
+The platform calculates the combined reported or available supply based on the existing data rules.
+
+This does not mean the materials are physically collected.
+
+### Stage 4 – Buyer Inquiry
+
+A buyer requests 10 MT of rice husks through AgriCycle.
+
+The cooperative receives the inquiry, checks current availability, identifies possible contributors, and responds to the buyer.
+
+### Stage 5 – Physical Service Coordination
+
+If the buyer requests physical aggregation, handling, transportation coordination, or temporary storage, the cooperative creates a service record.
+
+The cooperative coordinates the required people, facilities, and equipment.
+
+It records the agreed service fee and related expenses.
+
+### Stage 6 – Customized Biomass Report
+
+A prospective biomass project developer requests a detailed biomass report.
+
+The cooperative reviews the requested information, prepares the customized report using available data, and releases it to the customer after the agreed arrangements.
+
+This workflow must be understandable through the interface and possible to demonstrate during the class pitch.
+
+---
+
+# 16. FEATURES TO SIMPLIFY OR AVOID
+
+Do not add:
+
+- Full warehouse management.
+- GPS tracking.
+- Route optimization.
+- Automatic delivery management.
+- Online payment processing.
+- Complex accounting and financial systems.
+- Automated biomass purchasing and reselling.
+- Separate contributor login accounts.
+- Extra login roles.
+- Subscription management.
+- Advertising.
+- Brokerage commissions.
+- Unrelated inventory functions.
+- Features not supported by the Business Model Canvas.
+
+Do not make the Cooperative module overly complicated.
+
+Prioritize the functions needed to manage information, support buyers, coordinate actual services, and prepare customized reports.
+
+---
+
+# 17. TECHNICAL AND INTEGRATION REQUIREMENTS
+
+Before coding:
+
+1. Inspect the existing project structure.
+2. Inspect the Cooperative module source code.
+3. Review the existing database tables and relationships.
+4. Check the existing biomass record and validation functions.
+5. Check the Aggregation Hub calculations and rules.
+6. Check the Buyer inquiry and messaging workflow.
+7. Identify reusable components from the improved Buyer module.
+8. Identify any database changes needed for Service Coordination and Custom Report Requests.
+
+Then implement the improvements.
+
+Preserve existing data and functioning features.
+
+Do not create disconnected databases or duplicate inquiry systems.
+
+Any new service requests and report requests should be connected to the relevant buyer and existing records.
+
+Enforce role-based access.
+
+Keep internal service expenses and operational remarks private to authorized cooperative personnel.
+
+Make every button functional.
+
+Do not claim a feature works unless it has been tested.
+
+---
+
+# 18. FINAL TESTING
+
+Use clearly labeled demonstration data.
+
+Test these scenarios:
+
+1. Add a new biomass source.
+2. Add a biomass record for that source.
+3. Submit and validate the record.
+4. View the record in Sources & Records.
+5. Group eligible records in Aggregation Hubs.
+6. View the biomass location on the map.
+7. Receive a buyer inquiry from the Buyer module.
+8. Respond to the buyer.
+9. Create a physical service coordination record.
+10. Record service fees and applicable expenses.
+11. Receive a customized report request.
+12. Prepare, preview, and release a PDF report.
+13. Confirm that Reports & Monitoring reflects the actual records.
+
+Verify that the Buyer module continues to work.
+
+Do not break existing database records, GIS maps, authentication, or inquiry conversations.
+
+---
+
+# 19. FINAL OUTPUT AND STOPPING RULE
+
+After implementation, provide:
+
+1. Features retained.
+2. Features improved.
+3. Features removed or simplified.
+4. New features added.
+5. Updated screenshots of the Cooperative module.
+6. Description of the physical service coordination workflow.
+7. Description of the customized report workflow.
+8. End-to-end testing results.
+9. Known limitations or unfinished functions.
+
+Complete ONLY the Cooperative module improvement.
+
+Do not redesign the LGU or Administrator module yet.
+
+STOP after this phase and wait for my review.
+
+The priority is to make the Cooperative module polished, easy to understand, and clearly connected to AgriCycle's Entrepreneurship business model.
+
+I am a beginner in system development. Explain technical changes in simple language.
