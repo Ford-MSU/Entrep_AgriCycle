@@ -5,12 +5,10 @@ interface BrandLogoProps {
   className?: string;
 }
 
-/**
- * Displays the exact AgriCycle logo emblem (/assets/aistudio/image_5fed0d53.png)
- * cleanly framed beside the "AgriCycle" wordmark with "Biomass Information System"
- * positioned directly beneath "AgriCycle".
- */
-function ExactEmblem({
+const BASE_URL = import.meta.env.BASE_URL || '/';
+const BRAND_ICON_SRC = `${BASE_URL}assets/branding/AgriCycle_App_Icon_512x512.png`;
+
+function BrandEmblem({
   surface,
   sizeClass,
 }: {
@@ -20,25 +18,15 @@ function ExactEmblem({
   return (
     <span
       className={`inline-flex items-center justify-center shrink-0 rounded-full overflow-hidden ${sizeClass} ${
-        surface === 'dark' ? 'bg-white p-0.5 shadow-xs' : 'bg-white'
+        surface === 'dark' ? 'bg-white p-1 shadow-xs' : 'bg-white'
       }`}
     >
-      <svg
-        viewBox="424 52 690 660"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full select-none"
-        role="img"
-        aria-label="AgriCycle emblem"
-      >
-        <image
-          href="/assets/aistudio/image_5fed0d53.png"
-          x="0"
-          y="0"
-          width="1536"
-          height="1024"
-          preserveAspectRatio="xMidYMid meet"
-        />
-      </svg>
+      <img
+        src={BRAND_ICON_SRC}
+        alt="AgriCycle emblem"
+        className="w-full h-full object-contain select-none"
+        draggable={false}
+      />
     </span>
   );
 }
@@ -52,19 +40,19 @@ export function BrandLogo({
   if (variant === 'icon') {
     return (
       <span className={`inline-flex items-center justify-center ${className}`} aria-label="AgriCycle">
-        <ExactEmblem surface={surface} sizeClass="w-10 h-10" />
+        <BrandEmblem surface={surface} sizeClass="w-10 h-10" />
       </span>
     );
   }
 
-  const agriTextColor = surface === 'dark' ? 'text-white' : 'text-[#0B4F30]';
-  const cycleTextColor = surface === 'dark' ? 'text-[#84C99E]' : 'text-[#4DB814]';
+  const agriTextColor = surface === 'dark' ? 'text-white' : 'text-[#006B45]';
+  const cycleTextColor = surface === 'dark' ? 'text-[#70C000]' : 'text-[#48A818]';
   const subtitleColor = surface === 'dark' ? 'text-[#C6D8CE]' : 'text-[#69756F]';
 
   if (variant === 'compact') {
     return (
       <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-        <ExactEmblem surface={surface} sizeClass="w-10 h-10" />
+        <BrandEmblem surface={surface} sizeClass="w-10 h-10" />
         <div className="leading-none">
           <span className="text-[20px] tracking-tight block leading-none">
             <span className={`font-bold ${agriTextColor}`}>Agri</span>
@@ -82,7 +70,7 @@ export function BrandLogo({
 
   return (
     <div className={`inline-flex items-center gap-3.5 select-none ${className}`}>
-      <ExactEmblem surface={surface} sizeClass="w-16 h-16" />
+      <BrandEmblem surface={surface} sizeClass="w-16 h-16" />
       <div className="leading-none">
         <span className="text-[28px] sm:text-[32px] tracking-tight block leading-none">
           <span className={`font-bold ${agriTextColor}`}>Agri</span>
